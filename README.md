@@ -1,126 +1,41 @@
-# 智能终端边缘控制中枢
+# Project 1: 智能终端边缘控制中枢
 
-一个面向方向 C（智能终端 / 设备智能体）的边缘控制中枢项目，用来沉淀设备接入、状态管理、命令执行、规则触发和远程控制这些核心能力。
+一个面向“智能终端 / 设备智能体”方向的边缘控制中枢项目。
 
-## 项目目标
+这个仓库的目标，不是做一个一次性的设备开关 Demo，而是逐步沉淀一套可扩展的小型终端控制底座，后续可以作为“任务型设备智能体终端”的执行层。
 
-这个项目不是单纯做一个“设备开关 Demo”，而是做一个可扩展的小型终端控制中枢，后续可以作为“任务型设备智能体”的执行层。
+## 项目定位
 
-第一阶段目标：
+这个项目在整体两项目路线里的位置是：
 
-- 管理多个设备
-- 支持本地控制命令
-- 支持设备状态查询
-- 支持简单自动化规则
-- 支持日志输出和基础异常处理
+`终端控制中枢 -> 任务型设备智能体`
 
-后续扩展目标：
+它更接近真实工程里的这些角色：
 
-- 接入 HTTP / MQTT
-- 支持更多设备类型
-- 增加 SQLite 持久化
-- 对接语音 / 文本任务终端
+- `Device Manager`
+- `Edge Gateway`
+- `Control Daemon`
 
-## 适用场景
-
-- 智能家居控制中枢 Demo
-- 智能终端设备控制 Demo
-- 设备智能体执行层原型
-- 嵌入式 Linux 转方向 C 的简历项目
-
-## 技术栈
-
-- `C++17`
-- `CMake`
-- `JSON` 配置
-- 先在 `Linux PC` 上开发，后续迁移到 `ARM Linux`
-
-## 学习说明
-
-这个项目默认面向“对 Linux 有一些了解，但还没有完整工程经验”的学习者。
-
-如果英文技术资料阅读有门槛，也不影响当前推进。
-
-建议学习方式：
-
-- 先用中文理解模块职责
-- 再逐步认识项目里高频英文词
-- 看到类名、字段名、日志时，优先理解它在项目里的作用
-
-后续可选：
-
-- `HTTP`
-- `MQTT`
-- `SQLite`
-- `Docker`
-
-## 当前规划
-
-第一版优先做“最小可运行闭环”：
+当前阶段重点是把最小闭环做出来：
 
 1. 程序启动
-2. 读取设备配置
-3. 初始化设备管理器
-4. 接收控制命令
-5. 更新设备状态
-6. 输出日志
+2. 初始化设备管理器
+3. 执行统一命令
+4. 更新设备状态
+5. 输出执行结果
 
-## 目录结构
+## 当前已实现内容
 
-```text
-project1-edge-control-hub/
-├─ CMakeLists.txt
-├─ README.md
-├─ configs/
-│  └─ devices.example.json
-├─ docs/
-│  └─ architecture.md
-├─ examples/
-├─ include/
-├─ scripts/
-├─ src/
-│  ├─ main.cpp
-│  ├─ core/
-│  ├─ devices/
-│  ├─ protocols/
-│  ├─ rules/
-│  └─ storage/
-└─ tests/
-```
+当前仓库已经有第一版核心骨架：
 
-## 模块设计
+- `Device` 设备数据模型
+- `Command` 命令数据模型
+- `DeviceManager` 设备管理器
+- 一个最小演示入口 `src/main.cpp`
+- 示例设备配置 `configs/devices.example.json`
+- 架构文档和 C++ 学习文档
 
-### `src/core`
-
-负责应用生命周期、配置加载、模块初始化、统一调度。
-
-### `src/devices`
-
-负责设备抽象、设备状态、设备管理和命令执行。
-
-### `src/protocols`
-
-负责外部交互协议，后续可扩展 HTTP、MQTT、串口。
-
-### `src/rules`
-
-负责自动化规则，例如温度过高自动开风扇。
-
-### `src/storage`
-
-负责配置和状态持久化，第一版可以只保留接口。
-
-## 第一版设备建议
-
-建议先做 3 个模拟设备：
-
-- `light_living_room`
-- `fan_bedroom`
-- `temp_sensor_1`
-
-这样既能覆盖开关类设备，也能覆盖状态查询类设备。
-
-## 第一版命令建议
+当前演示命令包括：
 
 - `list_devices`
 - `status <device_id>`
@@ -128,29 +43,150 @@ project1-edge-control-hub/
 - `turn_off <device_id>`
 - `set_value <device_id> <value>`
 
-## 后续如何和项目 2 连接
+## 适用场景
 
-本项目后续会暴露统一控制接口，给“任务型设备智能体终端”调用。
+- 智能家居控制中枢 Demo
+- 智能终端设备控制 Demo
+- 设备智能体执行层原型
+- 嵌入式 Linux 转“设备智能体”方向的项目沉淀
 
-典型调用链路：
+## 技术栈
 
-`用户命令 -> 意图识别 -> 动作编排 -> 调用本项目接口 -> 设备执行 -> 返回结果`
+- `C++17`
+- `CMake`
+- `JSON` 配置
+- 先在 `Linux PC` 或桌面环境验证，再迁移到 `ARM Linux`
 
-## 本周任务
+## 快速开始
 
-- 完成基础编译骨架
-- 完成设备配置读取
-- 完成设备管理器最小版本
-- 完成 2 个控制命令
-- 完成文档初稿
+### 1. 获取代码
 
-## 编译方式
+```bash
+git clone https://github.com/ysp1008/project1-edge-control-hub.git
+cd project1-edge-control-hub
+```
+
+### 2. 编译
 
 ```bash
 cmake -S . -B build
 cmake --build build
 ```
 
+### 3. 运行
+
+```bash
+./build/edge_control_hub
+```
+
+Windows 下可执行文件一般是：
+
+```bash
+build\edge_control_hub.exe
+```
+
+## 当前目录结构
+
+```text
+project1-edge-control-hub/
+├─ CMakeLists.txt
+├─ LICENSE
+├─ README.md
+├─ configs/
+│  └─ devices.example.json
+├─ docs/
+│  ├─ architecture.md
+│  ├─ cpp-basics-device-command-manager.md
+│  └─ 项目代码逐行讲解笔记.md
+├─ include/
+│  ├─ core/
+│  │  └─ command.hpp
+│  └─ devices/
+│     ├─ device.hpp
+│     └─ device_manager.hpp
+├─ src/
+│  ├─ main.cpp
+│  └─ devices/
+│     ├─ device.cpp
+│     └─ device_manager.cpp
+└─ tests/
+```
+
+## 核心模块说明
+
+### `Device`
+
+负责表达“一个设备本身是什么”：
+
+- `id`
+- `name`
+- `type`
+- `online`
+- `status`
+
+### `Command`
+
+负责表达“外部希望系统执行什么动作”：
+
+- 命令类型
+- 目标设备
+- 附加值
+
+### `DeviceManager`
+
+负责表达“系统如何统一管理设备并执行命令”：
+
+- 注册设备
+- 查找设备
+- 执行命令
+- 返回执行结果
+
+## 示例设备
+
+当前默认演示设备：
+
+- `light_living_room`
+- `fan_bedroom`
+- `temp_sensor_1`
+
+## 示例执行链路
+
+当前 `main.cpp` 里的演示流程是：
+
+1. 注册 3 个设备
+2. 列出所有设备
+3. 打开客厅灯
+4. 查询客厅灯状态
+5. 更新温度传感器值
+6. 再次查询温度传感器状态
+
+## 学习文档
+
+这个仓库不只是代码仓库，也作为“边做项目边学 C++”的记录仓库。
+
+推荐按这个顺序阅读：
+
+1. [架构说明](docs/architecture.md)
+2. [本节涉及的 C++ 基础](docs/cpp-basics-device-command-manager.md)
+3. [项目代码逐行讲解笔记](docs/项目代码逐行讲解笔记.md)
+
+## 后续规划
+
+下一阶段准备继续补这些能力：
+
+- 配置读取
+- 统一命令入口
+- 日志与错误处理
+- 规则触发
+- HTTP / MQTT 扩展
+- SQLite 持久化
+
 ## 当前状态
 
-当前仓库处于第一周初始化阶段，重点是把结构和最小闭环搭起来，再逐步补协议、规则和持久化能力。
+当前仓库处于第一阶段骨架搭建中。
+
+重点不是一次性做大，而是先把“设备模型 + 命令模型 + 管理器调度”这条最小链路做扎实，再逐步扩展。
+
+## License
+
+本项目使用 [MIT License](LICENSE)。
