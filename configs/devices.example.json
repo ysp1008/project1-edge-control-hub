@@ -1,0 +1,31 @@
+{
+  "devices": [
+    {
+      "id": "light_living_room",
+      "name": "Living Room Light",
+      "type": "switch",
+      "online": true,
+      "status": {
+        "power": "off"
+      }
+    },
+    {
+      "id": "fan_bedroom",
+      "name": "Bedroom Fan",
+      "type": "switch",
+      "online": true,
+      "status": {
+        "power": "off"
+      }
+    },
+    {
+      "id": "temp_sensor_1",
+      "name": "Temperature Sensor",
+      "type": "sensor",
+      "online": true,
+      "status": {
+        "temperature": 26
+      }
+    }
+  ]
+}
